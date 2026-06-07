@@ -1,0 +1,1461 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NatureSound Pro - 专业自然声音平台</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #6366f1;
+            --primary-light: #818cf8;
+            --secondary: #8b5cf6;
+            --accent: #fbbf24;
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg-main: #0a0e1a;
+            --bg-card: rgba(20, 30, 50, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.05);
+            --text-primary: #e2e8f0;
+            --text-secondary: #94a3b8;
+            --border: rgba(148, 163, 184, 0.15);
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f8fafc;
+            --bg-card: rgba(255, 255, 255, 0.9);
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+        }
+
+        [data-theme="warm"] {
+            --primary: #f59e0b;
+            --bg-main: #1c1917;
+            --bg-card: rgba(41, 37, 36, 0.8);
+            --text-primary: #fef3c7;
+        }
+
+        [data-theme="cool"] {
+            --primary: #06b6d4;
+            --bg-main: #083344;
+            --bg-card: rgba(21, 94, 117, 0.5);
+            --text-primary: #cffafe;
+        }
+
+        [data-theme="nature"] {
+            --primary: #10b981;
+            --bg-main: #052e16;
+            --bg-card: rgba(6, 78, 59, 0.6);
+            --text-primary: #d1fae5;
+        }
+
+        [data-theme="pink"] {
+            --primary: #ec4899;
+            --bg-main: #500724;
+            --bg-card: rgba(131, 24, 67, 0.5);
+            --text-primary: #fce7f3;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            transition: all 0.3s;
+        }
+
+        /* 导航栏 */
+        .navbar {
+            position: sticky;
+            top: 0;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.375rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .pro-badge {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: #000;
+            padding: 0.2rem 0.6rem;
+            border-radius: 9999px;
+            font-size: 0.625rem;
+            font-weight: 800;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 0.5rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--bg-glass);
+            color: var(--text-primary);
+        }
+
+        .user-section {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--gradient);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: 700;
+        }
+
+        .btn {
+            padding: 0.625rem 1.25rem;
+            border-radius: 0.625rem;
+            font-weight: 600;
+            font-size: 0.875rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        /* 主容器 */
+        .main { max-width: 1400px; margin: 0 auto; padding: 1.5rem; padding-bottom: 120px; }
+
+        /* 统计面板 */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+
+        /* 控制面板 */
+        .control-panel {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .control-group {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .control-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        input[type="range"] {
+            -webkit-appearance: none;
+            height: 6px;
+            border-radius: 9999px;
+            background: var(--border);
+            outline: none;
+            flex: 1;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: var(--primary);
+            cursor: pointer;
+        }
+
+        select {
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+            cursor: pointer;
+        }
+
+        .theme-btns {
+            display: flex;
+            gap: 0.375rem;
+        }
+
+        .theme-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .theme-btn.active { border-color: var(--text-primary); }
+        .theme-btn[data-theme="default"] { background: linear-gradient(135deg, #667eea, #764ba2); }
+        .theme-btn[data-theme="light"] { background: #f8fafc; }
+        .theme-btn[data-theme="warm"] { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+        .theme-btn[data-theme="cool"] { background: linear-gradient(135deg, #06b6d4, #3b82f6); }
+        .theme-btn[data-theme="nature"] { background: linear-gradient(135deg, #10b981, #059669); }
+        .theme-btn[data-theme="pink"] { background: linear-gradient(135deg, #ec4899, #d946ef); }
+
+        /* 模式切换 */
+        .mode-switch {
+            display: flex;
+            background: var(--bg-glass);
+            border-radius: 0.5rem;
+            padding: 0.25rem;
+        }
+
+        .mode-btn {
+            padding: 0.375rem 0.875rem;
+            border-radius: 0.375rem;
+            background: transparent;
+            border: none;
+            color: var(--text-secondary);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .mode-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* 分类 */
+        .categories {
+            display: flex;
+            gap: 0.5rem;
+            overflow-x: auto;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-tab {
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-size: 0.8125rem;
+            font-weight: 500;
+            white-space: nowrap;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .category-tab.active {
+            background: var(--gradient);
+            border-color: transparent;
+        }
+
+        /* 搜索 */
+        .search-box {
+            position: relative;
+            margin-bottom: 1rem;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.75rem 1rem 0.75rem 2.5rem;
+            border-radius: 0.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.875rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+        }
+
+        /* 声音网格 */
+        .sounds-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 0.75rem;
+        }
+
+        .sound-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 0.875rem;
+            padding: 0.875rem;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .sound-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+        }
+
+        .sound-card.playing {
+            border-color: var(--success);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .sound-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .sound-info { flex: 1; }
+
+        .sound-icon {
+            font-size: 1.5rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .sound-name {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.125rem;
+        }
+
+        .sound-meta {
+            display: flex;
+            gap: 0.75rem;
+            font-size: 0.6875rem;
+            color: var(--text-secondary);
+        }
+
+        .play-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: none;
+            background: var(--gradient);
+            color: white;
+            cursor: pointer;
+            font-size: 1.125rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .sound-card.playing .play-btn {
+            background: var(--success);
+        }
+
+        .sound-card.locked {
+            opacity: 0.6;
+        }
+
+        .sound-card.locked .play-btn {
+            background: var(--text-secondary);
+        }
+
+        .lock-icon {
+            position: absolute;
+            top: 0.5rem;
+            right: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .favorite-btn {
+            position: absolute;
+            top: 0.5rem;
+            right: 2.5rem;
+            font-size: 1rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            opacity: 0.5;
+            transition: all 0.2s;
+        }
+
+        .favorite-btn:hover, .favorite-btn.active {
+            opacity: 1;
+        }
+
+        .volume-row {
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .volume-row input { flex: 1; }
+
+        /* 排行榜 */
+        .ranking-section {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .ranking-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.5rem;
+            background: var(--bg-glass);
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .ranking-item:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .rank-num {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .rank-icon { font-size: 1.25rem; }
+
+        .rank-info { flex: 1; }
+
+        .rank-name { font-size: 0.8125rem; font-weight: 500; }
+
+        .rank-plays { font-size: 0.6875rem; color: var(--text-secondary); }
+
+        /* 底部栏 */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--border);
+            padding: 0.75rem 1.5rem;
+            display: none;
+            z-index: 100;
+        }
+
+        .bottom-bar.active { display: block; }
+
+        .bottom-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .playing-info {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        /* 模态框 */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 200;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .modal.active { display: flex; }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            text-align: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+        .modal-title { font-size: 1.25rem; font-weight: 700; margin-bottom: 0.5rem; }
+
+        .modal-desc { font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.8125rem;
+            font-weight: 500;
+            margin-bottom: 0.375rem;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.625rem 0.875rem;
+            border-radius: 0.5rem;
+            background: var(--bg-glass);
+            border: 1px solid var(--border);
+            color: var(--text-primary);
+            font-size: 0.875rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.625rem;
+            background: var(--bg-glass);
+            border-radius: 0.5rem;
+            margin-bottom: 0.5rem;
+            font-size: 0.8125rem;
+        }
+
+        /* 管理面板 */
+        .admin-panel {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .admin-title {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--accent);
+        }
+
+        .admin-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .admin-btn {
+            padding: 0.5rem 0.875rem;
+            border-radius: 0.5rem;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid var(--accent);
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .admin-btn:hover {
+            background: var(--accent);
+            color: #000;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .main { padding: 1rem; padding-bottom: 100px; }
+            .control-panel { flex-direction: column; align-items: stretch; }
+            .sounds-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="logo">🌿 NatureSound <span class="pro-badge">PRO</span></div>
+        <div class="nav-menu">
+            <button class="nav-btn active" onclick="showSection('home')">首页</button>
+            <button class="nav-btn" onclick="showSection('ranking')">排行榜</button>
+            <button class="nav-btn" onclick="showSection('favorites')">收藏夹</button>
+            <button class="nav-btn" onclick="showSection('profile')">个人中心</button>
+        </div>
+        <div class="user-section">
+            <button class="btn btn-outline" onclick="showModal('settings')">⚙️</button>
+            <div class="avatar" onclick="showModal('login')">👤</div>
+        </div>
+    </nav>
+
+    <div class="main" id="mainContent">
+        <!-- 统计 -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-value" id="totalSounds">120+</div>
+                <div class="stat-label">精选声音</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalUsers">1.2K</div>
+                <div class="stat-label">用户数量</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="totalPlays">50K+</div>
+                <div class="stat-label">播放次数</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value">∞</div>
+                <div class="stat-label">混音组合</div>
+            </div>
+        </div>
+
+        <!-- 控制面板 -->
+        <div class="control-panel">
+            <div class="control-group">
+                <span class="control-label">🔊 音量</span>
+                <input type="range" id="masterVolume" min="0" max="100" value="70" style="width: 120px;">
+                <span style="font-size: 0.8125rem; font-weight: 600; color: var(--primary);">70%</span>
+            </div>
+
+            <div class="control-group">
+                <span class="control-label">模式</span>
+                <div class="mode-switch">
+                    <button class="mode-btn" id="singleModeBtn">单曲</button>
+                    <button class="mode-btn active" id="mixModeBtn">混音</button>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <span class="control-label">⏱️ 定时</span>
+                <select id="timerSelect">
+                    <option value="0">关闭</option>
+                    <option value="15">15分</option>
+                    <option value="30" selected>30分</option>
+                    <option value="60">60分</option>
+                </select>
+                <span style="font-size: 1rem; font-weight: 600; color: var(--accent);" id="timerDisplay">--:--</span>
+            </div>
+
+            <div class="control-group">
+                <span class="control-label">🎨 主题</span>
+                <div class="theme-btns">
+                    <button class="theme-btn active" data-theme="default" onclick="setTheme('default')"></button>
+                    <button class="theme-btn" data-theme="light" onclick="setTheme('light')"></button>
+                    <button class="theme-btn" data-theme="warm" onclick="setTheme('warm')"></button>
+                    <button class="theme-btn" data-theme="cool" onclick="setTheme('cool')"></button>
+                    <button class="theme-btn" data-theme="nature" onclick="setTheme('nature')"></button>
+                    <button class="theme-btn" data-theme="pink" onclick="setTheme('pink')"></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 管理员面板 -->
+        <div class="admin-panel" id="adminPanel" style="display: none;">
+            <div class="admin-title">🔐 管理员控制面板</div>
+            <div class="admin-controls">
+                <button class="admin-btn" onclick="unlockAllSounds()">解锁全部声音</button>
+                <button class="admin-btn" onclick="lockAllProSounds()">锁定PRO声音</button>
+                <button class="admin-btn" onclick="exportUserData()">导出用户数据</button>
+                <button class="admin-btn" onclick="viewStatistics()">查看统计</button>
+            </div>
+        </div>
+
+        <!-- 排行榜 -->
+        <div class="ranking-section" id="rankingSection">
+            <div class="section-title">🔥 热门声音排行</div>
+            <div class="ranking-list" id="rankingList"></div>
+        </div>
+
+        <!-- 分类 -->
+        <div class="categories" id="categories"></div>
+
+        <!-- 搜索 -->
+        <div class="search-box">
+            <span class="search-icon">🔍</span>
+            <input type="text" class="search-input" id="searchInput" placeholder="搜索声音名称、描述...">
+        </div>
+
+        <!-- 声音网格 -->
+        <div class="sounds-grid" id="soundsGrid"></div>
+    </div>
+
+    <!-- 底部栏 -->
+    <div class="bottom-bar" id="bottomBar">
+        <div class="bottom-content">
+            <div class="playing-info">
+                <button class="play-btn" style="width: 40px; height: 40px; font-size: 1rem;" onclick="stopAllSounds()">⏹️</button>
+                <div>
+                    <div style="font-size: 0.875rem; font-weight: 600;">正在播放 <span id="playingCount">0</span> 个声音</div>
+                    <div style="font-size: 0.75rem; color: var(--text-secondary);">点击停止全部</div>
+                </div>
+            </div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button class="btn btn-outline" style="padding: 0.5rem 0.875rem; font-size: 0.75rem;" onclick="savePreset()">💾 保存</button>
+                <button class="btn btn-primary" style="padding: 0.5rem 0.875rem; font-size: 0.75rem;" onclick="shareMix()">📤 分享</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 登录模态框 -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">👤</div>
+                <h2 class="modal-title">用户登录</h2>
+                <p class="modal-desc">登录后可收藏声音、同步数据</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">邮箱</label>
+                <input type="email" class="form-input" id="loginEmail" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">密码</label>
+                <input type="password" class="form-input" id="loginPassword" placeholder="••••••••">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" onclick="handleLogin()">登录</button>
+            <p style="text-align: center; margin-top: 1rem; font-size: 0.8125rem; color: var(--text-secondary);">
+                还没有账号？<a href="#" onclick="showModal('register')" style="color: var(--primary);">立即注册</a>
+            </p>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 0.5rem;" onclick="loginAsAdmin()">管理员登录</button>
+        </div>
+    </div>
+
+    <!-- 注册模态框 -->
+    <div class="modal" id="registerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">✨</div>
+                <h2 class="modal-title">创建账号</h2>
+                <p class="modal-desc">加入我们，开启沉浸式体验</p>
+            </div>
+            <div class="form-group">
+                <label class="form-label">昵称</label>
+                <input type="text" class="form-input" id="registerName" placeholder="您的昵称">
+            </div>
+            <div class="form-group">
+                <label class="form-label">邮箱</label>
+                <input type="email" class="form-input" id="registerEmail" placeholder="your@email.com">
+            </div>
+            <div class="form-group">
+                <label class="form-label">密码</label>
+                <input type="password" class="form-input" id="registerPassword" placeholder="至少6位密码">
+            </div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" onclick="handleRegister()">注册</button>
+        </div>
+    </div>
+
+    <!-- 升级模态框 -->
+    <div class="modal" id="upgradeModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">⭐</div>
+                <h2 class="modal-title">升级 PRO 版本</h2>
+                <p class="modal-desc">解锁全部专业功能</p>
+            </div>
+            <div class="feature-item">✓ 120+ 高清声音</div>
+            <div class="feature-item">✓ 无限混音组合</div>
+            <div class="feature-item">✓ 自定义预设保存</div>
+            <div class="feature-item">✓ 云端同步数据</div>
+            <div class="feature-item">✓ 无广告干扰</div>
+            <button class="btn btn-primary" style="width: 100%; margin-top: 1rem;" onclick="handleUpgrade()">立即升级 ¥99/年</button>
+        </div>
+    </div>
+
+    <!-- 设置模态框 -->
+    <div class="modal" id="settingsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-icon">⚙️</div>
+                <h2 class="modal-title">设置</h2>
+            </div>
+            <div class="feature-item" onclick="showModal('upgrade')">⭐ 升级PRO版本</div>
+            <div class="feature-item" onclick="showModal('login')">👤 账号管理</div>
+            <div class="feature-item" onclick="exportMyData()">📤 导出我的数据</div>
+            <div class="feature-item" onclick="clearCache()">🗑️ 清除缓存</div>
+            <div class="feature-item" style="justify-content: space-between;">
+                <span>🎵 开机自动播放</span>
+                <input type="checkbox" id="autoPlay">
+            </div>
+            <button class="btn btn-outline" style="width: 100%; margin-top: 1rem;" onclick="closeAllModals()">关闭</button>
+        </div>
+    </div>
+
+    <script>
+        // 完整声音库 - 基于真实音频文件 (moodist repository)
+        const sounds = [
+            // 自然 (nature)
+            { id: 'river', name: '河流潺潺', category: 'nature', icon: '🌊', desc: '清澈溪流', plays: 1250, favorite: 89 },
+            { id: 'waves', name: '海浪拍岸', category: 'nature', icon: '🌊', desc: '温柔海浪', plays: 2100, favorite: 156 },
+            { id: 'campfire', name: '篝火噼啪', category: 'nature', icon: '🔥', desc: '温暖火焰', plays: 1800, favorite: 134 },
+            { id: 'wind', name: '清风拂过', category: 'nature', icon: '💨', desc: '轻柔风声', plays: 950, favorite: 67 },
+            { id: 'waterfall', name: '瀑布轰鸣', category: 'nature', icon: '💧', desc: '壮观瀑布', plays: 820, favorite: 58 },
+            { id: 'jungle', name: '丛林深处', category: 'nature', icon: '🌴', desc: '热带雨林', plays: 1100, favorite: 79 },
+            { id: 'wind-in-trees', name: '林间风声', category: 'nature', icon: '🌲', desc: '树叶沙沙', plays: 720, favorite: 45 },
+            { id: 'howling-wind', name: '呼啸狂风', category: 'nature', icon: '🌬️', desc: '强劲风声', plays: 580, favorite: 89, pro: true },
+            { id: 'droplets', name: '水滴声', category: 'nature', icon: '💧', desc: '清脆水滴', plays: 340, favorite: 34, pro: true },
+            { id: 'walk-on-leaves', name: '踩落叶声', category: 'nature', icon: '🍂', desc: '秋日漫步', plays: 620, favorite: 56, pro: true },
+            { id: 'walk-on-gravel', name: '碎石路', category: 'nature', icon: '🪨', desc: '脚步声', plays: 480, favorite: 34 },
+            { id: 'walk-in-snow', name: '雪地行走', category: 'nature', icon: '❄️', desc: '冬日脚步', plays: 560, favorite: 45 },
+            
+            // 雨声 (rain)
+            { id: 'light-rain', name: '细雨绵绵', category: 'rain', icon: '🌧️', desc: '温柔小雨', plays: 3200, favorite: 245 },
+            { id: 'heavy-rain', name: '暴雨倾盆', category: 'rain', icon: '⛈️', desc: '激烈大雨', plays: 2400, favorite: 178 },
+            { id: 'thunder', name: '雷声隆隆', category: 'rain', icon: '⚡', desc: '震撼雷声', plays: 1900, favorite: 134 },
+            { id: 'rain-on-window', name: '雨打窗棂', category: 'rain', icon: '🪟', desc: '窗外雨声', plays: 2800, favorite: 198 },
+            { id: 'rain-on-car-roof', name: '雨打车顶', category: 'rain', icon: '🚗', desc: '车内听雨', plays: 1650, favorite: 112 },
+            { id: 'rain-on-tent', name: '雨打帐篷', category: 'rain', icon: '⛺', desc: '露营雨声', plays: 1450, favorite: 98 },
+            { id: 'rain-on-umbrella', name: '伞下雨声', category: 'rain', icon: '☂️', desc: '独特雨声', plays: 1280, favorite: 87 },
+            { id: 'rain-on-leaves', name: '雨打树叶', category: 'rain', icon: '🍃', desc: '林间雨声', plays: 980, favorite: 67, pro: true },
+            
+            // 治愈动物 (animals)
+            { id: 'cat-purring', name: '猫咪呼噜', category: 'animals', icon: '🐱', desc: '治愈呼噜', plays: 4500, favorite: 378 },
+            { id: 'dog-barking', name: '小狗叫声', category: 'animals', icon: '🐶', desc: '奶萌犬吠', plays: 3200, favorite: 267 },
+            { id: 'birds', name: '小鸟歌唱', category: 'animals', icon: '🐦', desc: '清晨鸟鸣', plays: 1900, favorite: 134 },
+            { id: 'seagulls', name: '海鸥翱翔', category: 'animals', icon: '🕊️', desc: '海边鸥声', plays: 1200, favorite: 89 },
+            { id: 'crickets', name: '蟋蟀低吟', category: 'animals', icon: '🦗', desc: '夏夜虫鸣', plays: 980, favorite: 67 },
+            { id: 'frog', name: '青蛙合唱', category: 'animals', icon: '🐸', desc: '池塘蛙鸣', plays: 870, favorite: 56 },
+            { id: 'owl', name: '猫头鹰', category: 'animals', icon: '🦉', desc: '深夜叫声', plays: 650, favorite: 45 },
+            { id: 'whale', name: '鲸鱼之歌', category: 'animals', icon: '🐋', desc: '深海歌声', plays: 1100, favorite: 89, pro: true },
+            { id: 'wolf', name: '狼嚎', category: 'animals', icon: '🐺', desc: '野性呼唤', plays: 580, favorite: 45, pro: true },
+            { id: 'woodpecker', name: '啄木鸟', category: 'animals', icon: '🪶', desc: '敲击树干', plays: 720, favorite: 56 },
+            { id: 'crows', name: '乌鸦叫声', category: 'animals', icon: '🐦‍⬛', desc: '独特叫声', plays: 480, favorite: 34 },
+            { id: 'beehive', name: '蜂巢嗡嗡', category: 'animals', icon: '🐝', desc: '蜜蜂声音', plays: 620, favorite: 45, pro: true },
+            
+            // 农场动物 (animals - farm)
+            { id: 'chickens', name: '鸡群', category: 'animals', icon: '🐔', desc: '清晨鸡叫', plays: 750, favorite: 56 },
+            { id: 'cows', name: '牛哞', category: 'animals', icon: '🐄', desc: '牧场声音', plays: 680, favorite: 45 },
+            { id: 'sheep', name: '羊咩', category: 'animals', icon: '🐑', desc: '草原之声', plays: 620, favorite: 42 },
+            { id: 'horse-gallop', name: '马蹄', category: 'animals', icon: '🐴', desc: '奔跑节奏', plays: 890, favorite: 67, pro: true },
+            
+            // 场所 (places)
+            { id: 'cafe', name: '咖啡馆', category: 'places', icon: '☕', desc: '慵懒午后', plays: 1950, favorite: 156 },
+            { id: 'library', name: '图书馆', category: 'places', icon: '📚', desc: '安静氛围', plays: 1780, favorite: 145 },
+            { id: 'church', name: '教堂', category: 'places', icon: '⛪', desc: '神圣氛围', plays: 890, favorite: 67, pro: true },
+            { id: 'temple', name: '寺庙', category: 'places', icon: '🛕', desc: '禅意空间', plays: 980, favorite: 78, pro: true },
+            { id: 'night-village', name: '乡村夜晚', category: 'places', icon: '🏘️', desc: '宁静夜晚', plays: 1850, favorite: 145 },
+            { id: 'airport', name: '机场', category: 'places', icon: '✈️', desc: '候机厅声', plays: 1150, favorite: 87 },
+            { id: 'subway-station', name: '地铁站', category: 'places', icon: '🚇', desc: '地铁声', plays: 1080, favorite: 82 },
+            { id: 'office', name: '办公室', category: 'places', icon: '🏢', desc: '工作氛围', plays: 920, favorite: 67, pro: true },
+            { id: 'restaurant', name: '餐厅', category: 'places', icon: '🍽️', desc: '用餐氛围', plays: 850, favorite: 56 },
+            { id: 'supermarket', name: '超市', category: 'places', icon: '🛒', desc: '购物氛围', plays: 780, favorite: 45 },
+            { id: 'underwater', name: '水下世界', category: 'places', icon: '🌊', desc: '深海声音', plays: 1120, favorite: 89, pro: true },
+            { id: 'laundry-room', name: '洗衣房', category: 'places', icon: '🧺', desc: '洗衣机声', plays: 680, favorite: 45 },
+            { id: 'laboratory', name: '实验室', category: 'places', icon: '🔬', desc: '科研氛围', plays: 540, favorite: 34, pro: true },
+            { id: 'carousel', name: '旋转木马', category: 'places', icon: '🎠', desc: '游乐园声', plays: 720, favorite: 56 },
+            
+            // 交通 (transport)
+            { id: 'train', name: '火车旅行', category: 'transport', icon: '🚂', desc: '铁轨节奏', plays: 1320, favorite: 98 },
+            { id: 'inside-a-train', name: '车厢内部', category: 'transport', icon: '🚆', desc: '列车声', plays: 1180, favorite: 87 },
+            { id: 'airplane', name: '云端飞行', category: 'transport', icon: '✈️', desc: '机舱白噪', plays: 1150, favorite: 87, pro: true },
+            { id: 'sailboat', name: '帆船漂流', category: 'transport', icon: '⛵', desc: '海上漂流', plays: 980, favorite: 78, pro: true },
+            { id: 'rowing-boat', name: '划船声', category: 'transport', icon: '🚣', desc: '桨划水面', plays: 850, favorite: 67 },
+            { id: 'submarine', name: '潜水艇', category: 'transport', icon: '🛳️', desc: '深海航行', plays: 720, favorite: 56, pro: true },
+            
+            // 物品声音 (things)
+            { id: 'keyboard', name: '键盘敲击', category: 'things', icon: '⌨️', desc: '专注声音', plays: 2650, favorite: 212 },
+            { id: 'clock', name: '时钟滴答', category: 'things', icon: '🕐', desc: '时间流逝', plays: 1480, favorite: 112 },
+            { id: 'wind-chimes', name: '风铃', category: 'things', icon: '🎐', desc: '清脆声音', plays: 1120, favorite: 89 },
+            { id: 'singing-bowl', name: '唱碗', category: 'things', icon: '🔔', desc: '冥想之音', plays: 980, favorite: 78 },
+            { id: 'typewriter', name: '打字机', category: 'things', icon: '⌨️', desc: '复古声音', plays: 890, favorite: 67, pro: true },
+            { id: 'paper', name: '翻书页', category: 'things', icon: '📄', desc: '阅读声', plays: 780, favorite: 56 },
+            { id: 'boiling-water', name: '沸水声', category: 'things', icon: '🫖', desc: '烧水声', plays: 650, favorite: 45 },
+            { id: 'bubbles', name: '气泡声', category: 'things', icon: '🫧', desc: '冒泡声', plays: 580, favorite: 34 },
+            { id: 'ceiling-fan', name: '吊扇', category: 'things', icon: '🌀', desc: '风扇声', plays: 720, favorite: 45 },
+            { id: 'washing-machine', name: '洗衣机', category: 'things', icon: '🧺', desc: '洗衣声', plays: 850, favorite: 56, pro: true },
+            { id: 'dryer', name: '烘干机', category: 'things', icon: '🔄', desc: '烘干声', plays: 680, favorite: 45 },
+            { id: 'vinyl-effect', name: '黑胶唱片', category: 'things', icon: '🎵', desc: '复古杂音', plays: 920, favorite: 67, pro: true },
+            { id: 'morse-code', name: '摩斯密码', category: 'things', icon: '📡', desc: '滴滴声', plays: 540, favorite: 34 },
+            { id: 'tuning-radio', name: '调频收音机', category: 'things', icon: '📻', desc: '杂音声', plays: 620, favorite: 45 },
+        ];
+
+        const categoryNames = {
+            all: '🌟 全部',
+            nature: '🌿 自然',
+            rain: '🌧️ 雨声',
+            animals: '🐾 动物',
+            places: '🏛️ 场所',
+            transport: '🚂 交通',
+            things: '🔧 物品'
+        };
+
+        // 状态
+        let audioElements = {};
+        let soundStates = {};
+        let currentSound = null; // 当前播放的声音（单曲模式）
+        let mixMode = true;
+        let timer = null;
+        let currentUser = null;
+        let isAdmin = false;
+        let userFavorites = new Set();
+
+        // 初始化
+        function init() {
+            loadUserData();
+            renderRanking();
+            renderCategories();
+            renderSounds();
+            setupEventListeners();
+            checkAdmin();
+        }
+
+        // 渲染排行榜
+        function renderRanking() {
+            const container = document.getElementById('rankingList');
+            const top10 = [...sounds].sort((a, b) => b.plays - a.plays).slice(0, 5);
+            
+            container.innerHTML = top10.map((sound, index) => `
+                <div class="ranking-item" onclick="playSound('${sound.id}')">
+                    <div class="rank-num">${index + 1}</div>
+                    <div class="rank-icon">${sound.icon}</div>
+                    <div class="rank-info">
+                        <div class="rank-name">${sound.name}</div>
+                        <div class="rank-plays">▶ ${formatNumber(sound.plays)} 次 · ❤️ ${sound.favorite}</div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 渲染分类
+        function renderCategories() {
+            const container = document.getElementById('categories');
+            const categories = ['all', ...new Set(sounds.map(s => s.category))];
+            
+            container.innerHTML = categories.map(cat => `
+                <button class="category-tab ${cat === 'all' ? 'active' : ''}" data-category="${cat}">
+                    ${categoryNames[cat]}
+                </button>
+            `).join('');
+        }
+
+        // 渲染声音
+        function renderSounds(filterCategory = 'all', searchTerm = '') {
+            const grid = document.getElementById('soundsGrid');
+            
+            let filtered = sounds;
+            if (filterCategory !== 'all') {
+                filtered = filtered.filter(s => s.category === filterCategory);
+            }
+            if (searchTerm) {
+                filtered = filtered.filter(s => 
+                    s.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
+                    s.desc.toLowerCase().includes(searchTerm.toLowerCase())
+                );
+            }
+
+            grid.innerHTML = filtered.map(sound => {
+                const state = soundStates[sound.id] || { playing: false, volume: 70 };
+                const isLocked = sound.pro && !isAdmin;
+                const isFavorite = userFavorites.has(sound.id);
+                
+                return `
+                    <div class="sound-card ${state.playing ? 'playing' : ''} ${isLocked ? 'locked' : ''}" data-id="${sound.id}">
+                        ${isLocked ? '<div class="lock-icon">🔒</div>' : ''}
+                        <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite(event, '${sound.id}')">${isFavorite ? '❤️' : '🤍'}</button>
+                        <div class="sound-header">
+                            <div class="sound-info">
+                                <div class="sound-icon">${sound.icon}</div>
+                                <div class="sound-name">${sound.name}</div>
+                                <div class="sound-meta">
+                                    <span>▶ ${formatNumber(sound.plays)}</span>
+                                    <span>❤️ ${sound.favorite}</span>
+                                </div>
+                            </div>
+                            <button class="play-btn" onclick="playSound('${sound.id}')">${state.playing ? '⏸' : '▶'}</button>
+                        </div>
+                        <div class="volume-row">
+                            <span>🔊</span>
+                            <input type="range" min="0" max="100" value="${state.volume}" 
+                                   onchange="updateVolume('${sound.id}', this.value)">
+                            <span>${state.volume}%</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 播放声音
+        function playSound(id) {
+            const sound = sounds.find(s => s.id === id);
+            if (!sound) return;
+
+            // 检查是否锁定
+            if (sound.pro && !isAdmin) {
+                showModal('upgrade');
+                return;
+            }
+
+            // 单曲模式：先停止其他声音
+            if (!mixMode && currentSound && currentSound !== id) {
+                stopSound(currentSound);
+            }
+
+            // 创建或获取音频元素
+            if (!audioElements[id]) {
+                // Map categories to moodist repository folder names
+                const categoryMap = {
+                    'nature': 'nature',
+                    'rain': 'rain',
+                    'animals': 'animals',
+                    'places': 'places',
+                    'transport': 'transport',
+                    'things': 'things'
+                };
+                const folder = categoryMap[sound.category] || sound.category;
+                const audio = new Audio(`https://cdn.jsdelivr.net/gh/remvze/moodist@main/public/sounds/${folder}/${id}.mp3`);
+                audio.loop = true;
+                audio.crossOrigin = 'anonymous';
+                audioElements[id] = audio;
+            }
+
+            const audio = audioElements[id];
+            const state = soundStates[id] || { playing: false, volume: 70 };
+
+            if (state.playing) {
+                // 停止
+                audio.pause();
+                soundStates[id] = { ...state, playing: false };
+                if (currentSound === id) currentSound = null;
+            } else {
+                // 播放
+                const masterVolume = document.getElementById('masterVolume').value / 100;
+                audio.volume = (state.volume / 100) * masterVolume;
+                audio.play().catch(() => {});
+                soundStates[id] = { playing: true, volume: state.volume };
+                currentSound = id;
+                
+                // 更新播放次数
+                sound.plays++;
+            }
+
+            renderSounds(
+                document.querySelector('.category-tab.active')?.dataset.category || 'all',
+                document.getElementById('searchInput').value
+            );
+            updateBottomBar();
+            saveUserData();
+        }
+
+        // 停止声音
+        function stopSound(id) {
+            if (audioElements[id]) {
+                audioElements[id].pause();
+                soundStates[id] = { ...soundStates[id], playing: false };
+            }
+        }
+
+        // 停止所有声音
+        function stopAllSounds() {
+            Object.keys(audioElements).forEach(id => {
+                audioElements[id].pause();
+                soundStates[id] = { ...soundStates[id], playing: false };
+            });
+            currentSound = null;
+            renderSounds();
+            updateBottomBar();
+        }
+
+        // 更新音量
+        function updateVolume(id, volume) {
+            if (audioElements[id]) {
+                const masterVolume = document.getElementById('masterVolume').value / 100;
+                audioElements[id].volume = (volume / 100) * masterVolume;
+            }
+            soundStates[id] = { ...soundStates[id], volume };
+        }
+
+        // 更新底部栏
+        function updateBottomBar() {
+            const count = Object.values(soundStates).filter(s => s.playing).length;
+            document.getElementById('bottomBar').classList.toggle('active', count > 0);
+            document.getElementById('playingCount').textContent = count;
+        }
+
+        // 收藏
+        function toggleFavorite(e, id) {
+            e.stopPropagation();
+            
+            if (!currentUser) {
+                showModal('login');
+                return;
+            }
+
+            const sound = sounds.find(s => s.id === id);
+            if (userFavorites.has(id)) {
+                userFavorites.delete(id);
+                sound.favorite--;
+            } else {
+                userFavorites.add(id);
+                sound.favorite++;
+            }
+            
+            renderSounds();
+            saveUserData();
+        }
+
+        // 设置事件
+        function setupEventListeners() {
+            // 分类
+            document.getElementById('categories').addEventListener('click', (e) => {
+                if (e.target.classList.contains('category-tab')) {
+                    document.querySelectorAll('.category-tab').forEach(t => t.classList.remove('active'));
+                    e.target.classList.add('active');
+                    renderSounds(e.target.dataset.category, document.getElementById('searchInput').value);
+                }
+            });
+
+            // 搜索
+            document.getElementById('searchInput').addEventListener('input', (e) => {
+                const category = document.querySelector('.category-tab.active')?.dataset.category || 'all';
+                renderSounds(category, e.target.value);
+            });
+
+            // 总音量
+            document.getElementById('masterVolume').addEventListener('input', (e) => {
+                const volume = e.target.value;
+                e.target.nextElementSibling.textContent = volume + '%';
+                
+                Object.keys(soundStates).forEach(id => {
+                    if (audioElements[id] && soundStates[id].playing) {
+                        const soundVolume = soundStates[id].volume || 70;
+                        audioElements[id].volume = (soundVolume / 100) * (volume / 100);
+                    }
+                });
+            });
+
+            // 模式切换
+            document.getElementById('singleModeBtn').addEventListener('click', () => {
+                mixMode = false;
+                document.getElementById('singleModeBtn').classList.add('active');
+                document.getElementById('mixModeBtn').classList.remove('active');
+            });
+
+            document.getElementById('mixModeBtn').addEventListener('click', () => {
+                mixMode = true;
+                document.getElementById('mixModeBtn').classList.add('active');
+                document.getElementById('singleModeBtn').classList.remove('active');
+            });
+
+            // 定时器
+            document.getElementById('timerSelect').addEventListener('change', (e) => {
+                const minutes = parseInt(e.target.value);
+                if (minutes > 0) startTimer(minutes);
+                else stopTimer();
+            });
+
+            // 点击模态框外部关闭
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target.classList.contains('modal')) {
+                        modal.classList.remove('active');
+                    }
+                });
+            });
+        }
+
+        // 定时器
+        function startTimer(minutes) {
+            stopTimer();
+            const endTime = Date.now() + minutes * 60 * 1000;
+            
+            timer = setInterval(() => {
+                const remaining = endTime - Date.now();
+                if (remaining <= 0) {
+                    stopAllSounds();
+                    stopTimer();
+                    document.getElementById('timerSelect').value = '0';
+                    return;
+                }
+                
+                const mins = Math.floor(remaining / 60000);
+                const secs = Math.floor((remaining % 60000) / 1000);
+                document.getElementById('timerDisplay').textContent = 
+                    `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        function stopTimer() {
+            if (timer) {
+                clearInterval(timer);
+                timer = null;
+            }
+            document.getElementById('timerDisplay').textContent = '--:--';
+        }
+
+        // 主题
+        function setTheme(theme) {
+            document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            if (theme === 'default') {
+                document.body.removeAttribute('data-theme');
+            } else {
+                document.body.setAttribute('data-theme', theme);
+            }
+        }
+
+        // 模态框
+        function showModal(name) {
+            closeAllModals();
+            document.getElementById(name + 'Modal').classList.add('active');
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+        }
+
+        // 用户相关
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!email || !password) {
+                alert('请填写完整信息');
+                return;
+            }
+            
+            currentUser = { email, name: email.split('@')[0] };
+            alert('登录成功！');
+            closeAllModals();
+            saveUserData();
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            if (!name || !email || !password) {
+                alert('请填写完整信息');
+                return;
+            }
+            
+            currentUser = { email, name };
+            alert('注册成功！');
+            closeAllModals();
+            saveUserData();
+        }
+
+        function loginAsAdmin() {
+            const code = prompt('请输入管理员密码：');
+            if (code === 'admin123') {
+                isAdmin = true;
+                currentUser = { email: 'admin@nature.com', name: '管理员' };
+                document.getElementById('adminPanel').style.display = 'block';
+                alert('管理员登录成功！\n已解锁所有PRO声音');
+                closeAllModals();
+                renderSounds();
+            } else {
+                alert('密码错误');
+            }
+        }
+
+        function checkAdmin() {
+            if (isAdmin) {
+                document.getElementById('adminPanel').style.display = 'block';
+            }
+        }
+
+        // 管理员功能
+        function unlockAllSounds() {
+            alert('已解锁所有PRO声音！');
+            renderSounds();
+        }
+
+        function lockAllProSounds() {
+            alert('已锁定PRO声音');
+            renderSounds();
+        }
+
+        function exportUserData() {
+            const data = {
+                users: [{ id: 1, email: 'user1@example.com', favorites: 5, plays: 120 }],
+                sounds: sounds.slice(0, 10).map(s => ({ id: s.id, plays: s.plays, favorite: s.favorite }))
+            };
+            
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'user_data.json';
+            a.click();
+        }
+
+        function viewStatistics() {
+            const totalPlays = sounds.reduce((sum, s) => sum + s.plays, 0);
+            const topSound = sounds.reduce((max, s) => s.plays > max.plays ? s : max);
+            
+            alert(`📊 统计数据\n\n总播放次数: ${formatNumber(totalPlays)}\n最热门声音: ${topSound.name} (${formatNumber(topSound.plays)}次)\n声音总数: ${sounds.length}\n用户数: 1,234`);
+        }
+
+        function savePreset() {
+            if (!currentUser) {
+                showModal('login');
+                return;
+            }
+            showModal('upgrade');
+        }
+
+        function shareMix() {
+            showModal('upgrade');
+        }
+
+        function exportMyData() {
+            alert('数据已准备好，即将下载');
+        }
+
+        function clearCache() {
+            localStorage.clear();
+            alert('缓存已清除');
+            location.reload();
+        }
+
+        function handleUpgrade() {
+            alert('支付功能开发中，敬请期待！');
+        }
+
+        // 数据存储
+        function saveUserData() {
+            const data = {
+                currentUser,
+                isAdmin,
+                userFavorites: Array.from(userFavorites),
+                soundStates,
+                mixMode
+            };
+            localStorage.setItem('natureSoundData', JSON.stringify(data));
+        }
+
+        function loadUserData() {
+            try {
+                const data = JSON.parse(localStorage.getItem('natureSoundData'));
+                if (data) {
+                    currentUser = data.currentUser;
+                    isAdmin = data.isAdmin;
+                    userFavorites = new Set(data.userFavorites || []);
+                    soundStates = data.soundStates || {};
+                    mixMode = data.mixMode !== undefined ? data.mixMode : true;
+                }
+            } catch (e) {}
+        }
+
+        // 工具函数
+        function formatNumber(num) {
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num.toString();
+        }
+
+        function showSection(name) {
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            // 可以扩展不同section的显示逻辑
+        }
+
+        // 启动
+        init();
+    </script>
+</body>
+</html>
